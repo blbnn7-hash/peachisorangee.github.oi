@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Small Question</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background-image:url("https://images.unsplash.com/photo-1548199973-03cce0bbc87b");
+background-size:cover;
+background-position:center;
+}
+
+.container{
+background:rgba(0,0,0,0.65);
+backdrop-filter:blur(6px);
+color:white;
+padding:40px;
+border-radius:18px;
+text-align:center;
+width:420px;
+box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+h2{
+margin-bottom:10px;
+}
+
+p{
+font-size:18px;
+line-height:1.5;
+}
+
+input{
+padding:12px;
+width:80%;
+border:none;
+border-radius:10px;
+margin-top:10px;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:12px 28px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.07);
+}
+
+.yes{
+background:#7ee787;
+}
+
+.no{
+background:#ff7b7b;
+position:relative;
+}
+
+.options{
+margin-top:25px;
+}
+
+iframe{
+margin-top:20px;
+border-radius:12px;
+}
+
+.dogs{
+font-size:34px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<div id="loginSection">
+
+<div class="dogs">🐶 🐕 🐾</div>
+
+<h2>Hello</h2>
+
+<p>Please enter your name to continue.</p>
+
+<input id="username" placeholder="Your name">
+
+<br>
+
+<button onclick="login()">Enter</button>
+
+</div>
+
+
+<div id="questionSection" style="display:none">
+
+<p>
+Would you like to go for a walk with me?
+</p>
+
+<div class="options">
+
+<button class="yes" onclick="yesChoice()">Yes</button>
+
+<button class="no" id="noButton" onclick="noChoice()">No</button>
+
+</div>
+
+</div>
+
+
+<div id="result"></div>
+
+</div>
+
+
+<script>
+
+function login(){
+
+let name=document.getElementById("username").value.trim().toLowerCase();
+
+if(name==="keagan peach"){
+
+alert("Welcome Keagan 🐶");
+
+document.getElementById("loginSection").style.display="none";
+document.getElementById("questionSection").style.display="block";
+
+}
+
+else{
+
+alert("This page is only for Keagan Peach.");
+
+}
+
+}
+
+
+function yesChoice(){
+
+document.getElementById("questionSection").style.display="none";
+
+document.getElementById("result").innerHTML=`
+
+<p>
+Excellent. I promise it will be worth it.  
+Please leave a peach 🍑 so I know you said yes.
+</p>
+
+<iframe 
+src="https://open.spotify.com/embed/track/7Kd39JsnLyJLEXNeWUi3T9"
+width="300"
+height="80"
+frameborder="0"
+allow="encrypted-media; autoplay"
+allowfullscreen>
+</iframe>
+
+`;
+
+}
+
+
+function noChoice(){
+
+document.getElementById("questionSection").style.display="none";
+
+document.getElementById("result").innerHTML=`
+
+<p>
+That makes me a little sad.  
+I will go away silently.
+</p>
+
+<iframe 
+src="https://open.spotify.com/embed/track/6HrLsSVEk6C1X2EKmOEBxA"
+width="300"
+height="80"
+frameborder="0"
+allow="encrypted-media; autoplay"
+allowfullscreen>
+</iframe>
+
+`;
+
+}
+
+
+const noBtn=document.getElementById("noButton");
+
+noBtn.addEventListener("mouseover",function(){
+
+const i=Math.floor(Math.random()*300)-150;
+const j=Math.floor(Math.random()*300)-150;
+
+noBtn.style.transform=`translate(${i}px,${j}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
